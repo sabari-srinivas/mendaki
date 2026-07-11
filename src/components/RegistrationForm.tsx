@@ -191,21 +191,17 @@ export default function RegistrationForm({ onSubmit }: Props) {
           </FieldWrap>
 
           <FieldWrap
-            label="Table / Group number"
+            label="Table / Group name or number"
             required
             invalid={touched && !tableGroup.trim()}
-            error="Table / group number is required."
+            error="Table / group is required."
           >
             <input
               className={inputBase}
               type="text"
-              inputMode="numeric"
-              pattern="[0-9]*"
-              placeholder="e.g. 4"
+              placeholder="e.g. Table 4 / Falcon"
               value={tableGroup}
-              onChange={(e) =>
-                setTableGroup(e.target.value.replace(/[^0-9]/g, ""))
-              }
+              onChange={(e) => setTableGroup(e.target.value)}
             />
           </FieldWrap>
         </div>
